@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060c16">
+  <link rel="icon" href="data:,">
+  <title>Rabbit kidney · 3D ultrasound tracking</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #e9f4fa; background: #060c16; font: 16px/1.5 system-ui, sans-serif; }
+    main { width: min(94%, 960px); margin: auto; padding: 22px 0; }
+    header, nav, .controls { display: flex; align-items: center; gap: 16px; }
+    header { justify-content: space-between; border-bottom: 1px solid #243446; padding-bottom: 14px; }
+    h1 { font-size: clamp(20px, 3vw, 30px); line-height: 1.2; margin: 4px 0; font-weight: 600; }
+    small, a { color: #76dfdc; }
+    small { font: 12px ui-monospace, monospace; letter-spacing: .08em; }
+    a { text-underline-offset: .25em; white-space: nowrap; font-size: 14px; }
+    img { width: 100%; max-height: 65svh; object-fit: contain; display: block;
+          user-select: none; touch-action: pan-y; cursor: grab; }
+    img[hidden] { display: none; }
+    img:active { cursor: grabbing; }
+    .controls { border-block: 1px solid #243446; padding: 14px 0; }
+    button { font: inherit; color: inherit; background: #101f30; border: 1px solid #314458;
+             border-radius: 6px; cursor: pointer; padding: 7px 12px; min-width: 78px; }
+    button:hover { border-color: #76dfdc; }
+    input { accent-color: #76dfdc; flex: 1; min-width: 30px; cursor: pointer; height: 32px; }
+    p { color: #a5b9c9; font-size: 14px; margin: 10px 0; }
+    strong { color: #e9f4fa; font-weight: 550; }
+    @media (max-width: 520px) {
+      main { padding-top: 16px; }
+      small { font-size: 10px; }
+      .controls { gap: 8px; }
+      button { padding-inline: 6px; min-width: 64px; font-size: 14px; }
+      img { margin: 18px 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div><small>ULTRASOUND LOCALIZATION MICROSCOPY</small><h1>Rabbit kidney in 3D</h1></div>
+      <a href="https://github.com/jxia622/3d-ultrasound-tracking">GitHub ↗</a>
+    </header>
+    <img id="view" width="768" style="aspect-ratio:8/5" hidden draggable="false"
+         alt="Rotating projection of microbubble trajectories in a rabbit kidney">
+    <div class="controls">
+      <button id="play" disabled>Play</button>
+      <input id="angle" type="range" min="0" value="0" aria-label="Viewing angle" disabled>
+      <button id="reset" disabled>Reset</button>
+    </div>
+    <p id="help">Loading the 360° preview…</p>
+    <p><strong>10,000 volumes · 400 Hz · 50 µm grid.</strong> Brightness encodes projected trajectory counts across six frequency bands. Each view shows the same acquisition. The rotation does not represent flow over time.</p>
+    <noscript><a href="kidney.gif">Open the rotating preview</a></noscript>
+  </main>
+  <script src="viewer.js"></script>
+</body>
+</html>

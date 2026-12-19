@@ -1,0 +1,15 @@
+.venv/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.DS_Store
+.env*
+*.np[yz]
+*.mat
+*.h5
+*.bin
+data/
+results/
