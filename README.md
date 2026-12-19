@@ -2,7 +2,7 @@
 
 Fit short 3D trajectories from motion-corrected ultrasound localizations and reconstruct a sparse volume of microbubble paths.
 
-[![Rotating 3D ultrasound reconstruction of a rabbit kidney with a 5 mm scale bar](docs/kidney.gif)](https://jxia622.github.io/3d-ultrasound-tracking/)
+[![Rotating 3D ultrasound reconstruction of a rabbit kidney in the hot colormap with a 5 mm scale bar](docs/kidney.gif)](https://jxia622.github.io/3d-ultrasound-tracking/)
 
 **[Drag to explore the 360° reconstruction ↗](https://jxia622.github.io/3d-ultrasound-tracking/)** · [Run the demo](#quick-start) · [Use your own data](#input-and-output)
 
@@ -70,7 +70,7 @@ The tracking approach follows [Zhang et al., section II.A.6](https://pmc.ncbi.nl
 
 ## What the preview shows
 
-The six-band reconstruction uses a separate 10% peak threshold per band and frame across 20 independent 500-volume windows. The display projects the pooled 50 µm grid with light Gaussian smoothing and logarithmic brightness compression. Grid pitch describes sampling. Anatomical resolution and the identities of individual vessels have not been established.
+The six-band reconstruction uses a separate 10% peak threshold per band and frame across 20 independent 500-volume windows. The camera looks down at about 12° as it circles the pooled 50 µm grid. Each projection uses light Gaussian smoothing, logarithmic brightness compression and a black-to-red-to-yellow-to-white hot colormap. Grid pitch describes sampling. Anatomical resolution and the identities of individual vessels have not been established.
 
 The interactive preview steps through the same 168 rendered views as the GIF. Raw IQ, experimental localizations and individual trajectories remain outside this repository.
 

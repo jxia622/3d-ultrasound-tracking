@@ -30,6 +30,7 @@ function splitFrames(bytes) {
   return frames;
 }
 
+const preview = "kidney.gif?v=hot";
 const view = document.querySelector("#view");
 const help = document.querySelector("#help");
 const slider = document.querySelector("#angle");
@@ -37,7 +38,7 @@ const play = document.querySelector("#play");
 const reset = document.querySelector("#reset");
 
 async function start() {
-  const response = await fetch("kidney.gif");
+  const response = await fetch(preview);
   if (!response.ok) throw new Error("Preview unavailable");
   const frames = splitFrames(new Uint8Array(await response.arrayBuffer()));
   let current = 0;
@@ -82,7 +83,7 @@ async function start() {
 }
 
 start().catch(() => {
-  view.src = "kidney.gif";
+  view.src = preview;
   view.hidden = false;
   help.textContent = "Interactive controls unavailable. Open the GIF for continuous playback.";
   view.onclick = () => location.assign("kidney.gif");
